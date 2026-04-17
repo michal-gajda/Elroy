@@ -1,0 +1,24 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Application/">
+    <Project Path="src/Application/Elroy.Application.csproj" />
+  </Folder>
+  <Folder Name="/src/Contracts/">
+    <Project Path="src/Contracts/Elroy.Contracts.csproj" />
+  </Folder>
+  <Folder Name="/src/Desktop/">
+    <Project Path="src/Desktop/Elroy.Desktop.csproj" />
+  </Folder>
+  <Folder Name="/src/Domain/">
+    <Project Path="src/Domain/Elroy.Domain.csproj" />
+  </Folder>
+  <Folder Name="/src/Infrastructure/">
+    <Project Path="src/Infrastructure/Elroy.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/ViewModels/">
+    <Project Path="src/ViewModels/Elroy.ViewModels.csproj" />
+  </Folder>
+  <Folder Name="/src/Views/">
+    <Project Path="src/Views/Elroy.Views.csproj" />
+  </Folder>
+</Solution>
