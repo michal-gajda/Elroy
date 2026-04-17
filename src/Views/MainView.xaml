@@ -4,11 +4,15 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+        xmlns:behaviors="clr-namespace:Elroy.Views.Behaviors"
         mc:Ignorable="d"
         Title="Elroy"
         Width="800"
         Height="450"
         WindowStartupLocation="CenterScreen">
+    <i:Interaction.Behaviors>
+        <behaviors:ConfirmCloseBehavior />
+    </i:Interaction.Behaviors>
     <i:Interaction.Triggers>
         <i:EventTrigger EventName="Loaded">
             <i:InvokeCommandAction Command="{Binding LoadCommand}" />
@@ -18,9 +22,15 @@
         <Menu DockPanel.Dock="Top">
             <MenuItem Header="_File">
                 <Separator />
-                <MenuItem Header="E_xit" Command="ApplicationCommands.Close" />
+                <MenuItem Header="E_xit" Command="{Binding ExitCommand}" />
             </MenuItem>
         </Menu>
+
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem>
+                <TextBlock Text="{Binding Status}" />
+            </StatusBarItem>
+        </StatusBar>
 
         <Grid>
             <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="260">

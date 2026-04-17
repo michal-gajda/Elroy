@@ -8,16 +8,21 @@ using Elroy.Domain.ValueModels;
 using Elroy.Infrastructure.Mvvm.Messages;
 using MediatR;
 
-public sealed partial class MainViewModel : ObservableRecipient, IRecipient<NameChangedMessage>
+public sealed partial class MainViewModel : ObservableRecipient, IRecipient<NameChangedMessage>, IConfirmClose, IRequestClose
 {
     private static readonly NameId MainNameId = new(Guid.Empty);
     private readonly IMediator mediator;
+    private readonly IUserDialogService userDialogService;
 
-    public MainViewModel(IMediator mediator, IMessenger messenger) : base(messenger)
+    public event EventHandler? RequestClose;
+
+    public MainViewModel(IMediator mediator, IMessenger messenger, IUserDialogService userDialogService) : base(messenger)
     {
         this.mediator = mediator;
+        this.userDialogService = userDialogService;
         IsActive = true;
         Name = "Ładowanie...";
+        Status = "Trwa uruchamianie";
     }
 
     [ObservableProperty]
@@ -25,6 +30,9 @@ public sealed partial class MainViewModel : ObservableRecipient, IRecipient<Name
 
     [ObservableProperty]
     private string newName = string.Empty;
+
+    [ObservableProperty]
+    private string status = "Gotowe";
 
     [RelayCommand(AllowConcurrentExecutions = false)]
     private async Task LoadAsync()
@@ -36,6 +44,7 @@ public sealed partial class MainViewModel : ObservableRecipient, IRecipient<Name
 
         Name = result.Name;
         NewName = result.Name;
+        Status = $"Załadowano nazwę: {result.Name}";
     }
 
     [RelayCommand]
@@ -50,11 +59,24 @@ public sealed partial class MainViewModel : ObservableRecipient, IRecipient<Name
         });
 
         NewName = string.Empty;
+        Status = $"Wysłano zmianę nazwy: {name}";
+    }
+
+    [RelayCommand]
+    private void Exit()
+    {
+        RequestClose?.Invoke(this, EventArgs.Empty);
     }
 
     public void Receive(NameChangedMessage message)
     {
         Name = message.Value.Name;
         NewName = message.Value.Name;
+        Status = $"Zmieniono nazwę na: {message.Value.Name}";
+    }
+
+    public bool CanClose()
+    {
+        return userDialogService.Confirm("Potwierdzenie", "Czy na pewno chcesz zamknąć okno?");
     }
 }
