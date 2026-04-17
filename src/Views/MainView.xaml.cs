@@ -1,12 +1,13 @@
 namespace Elroy.Views;
 
+using CommunityToolkit.Mvvm.DependencyInjection;
 using Elroy.ViewModels;
 
 public partial class MainView : System.Windows.Window
 {
-    public MainView(MainViewModel viewModel)
+    public MainView()
     {
         InitializeComponent();
-        DataContext = viewModel;
+        DataContext = Ioc.Default.GetRequiredService<MainViewModel>();
     }
 }
